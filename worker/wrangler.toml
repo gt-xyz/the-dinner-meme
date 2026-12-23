@@ -8,7 +8,7 @@ compatibility_date = "2025-01-01"
 # Local testing ignores the id and uses a pretend store on this machine.
 [[kv_namespaces]]
 binding = "SUBMISSIONS"
-id = "REPLACE_WHEN_GOING_LIVE"
+id = "904da7468c534e54893631c39861615a"
 
 [vars]
 SITE_URL = "https://thedinner.meme"

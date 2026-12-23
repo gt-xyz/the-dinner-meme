@@ -10,7 +10,8 @@ export const DESCRIPTION = 'A collection of variants.';
  * Empty (the '' at the end) means uploads are switched off; the live Worker's address goes there.
  * PUBLIC_SUBMIT_URL overrides it for one run, e.g. to test against the Worker on this machine.
  */
-export const SUBMIT_URL: string = import.meta.env.PUBLIC_SUBMIT_URL ?? '';
+export const SUBMIT_URL: string =
+	import.meta.env.PUBLIC_SUBMIT_URL ?? 'https://dinner-meme-submit.gt-xyz.workers.dev/submit';
 
 /** Buttons shown in the bar on the main page, next to "Submit a meme". */
 export const LINKS = [
