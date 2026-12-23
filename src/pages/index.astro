@@ -1,0 +1,21 @@
+---
+/** The main page opens straight onto the cards: one per picture, newest first. */
+import Gallery from '../components/Gallery.astro';
+import Base from '../layouts/Base.astro';
+import { getArchive } from '../lib/archive';
+import { DESCRIPTION, PLAIN_PHOTO, SITE_NAME } from '../lib/site';
+
+const photo = (await getArchive()).entries.find((e) => e.image === PLAIN_PHOTO)?.picture;
+---
+
+<Base page="home">
+	{/* what a chat app shows when the site's address is pasted in */}
+	<Fragment slot="head">
+		<meta property="og:title" content={SITE_NAME} />
+		<meta property="og:description" content={DESCRIPTION} />
+		{photo && <meta property="og:image" content={new URL(photo.src, Astro.site).href} />}
+		{photo && <meta name="twitter:card" content="summary_large_image" />}
+	</Fragment>
+
+	<Gallery />
+</Base>

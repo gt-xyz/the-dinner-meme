@@ -1,0 +1,49 @@
+---
+/** The submit form. A file or a link is needed (the script checks for one of them); everything else is optional. */
+import Base from '../layouts/Base.astro';
+import { SUBMIT_URL } from '../lib/site';
+---
+
+<Base title="Submit" page="submit">
+	<section class="submit">
+		<form class="submit-form" method="post" enctype="multipart/form-data" action={SUBMIT_URL}>
+			{/* a trap for spam bots: people never see this field, bots fill it in, and the Worker drops those */}
+			<label class="sr-only" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+			<h1>Submit a meme</h1>
+
+			<label class="drop">
+				<input type="file" name="file" accept="image/*,video/*" />
+				<span class="drop-title">Choose a file or drop it here</span>
+				<span class="drop-hint">Image or video</span>
+				<img class="drop-preview" alt="" hidden />
+			</label>
+
+			<p class="or">or</p>
+
+			<label class="field">
+				<span class="field-label">Paste a link to it</span>
+				<input type="url" name="url" maxlength="500" placeholder="https://" />
+			</label>
+
+			<p class="fields-note">Know where it came from? Add what you can.</p>
+			<div class="fields">
+				<label class="field">
+					<span class="field-label">Original poster</span>
+					<input type="text" name="by" maxlength="80" placeholder="Anonymous" />
+				</label>
+				<label class="field">
+					<span class="field-label">Posted on</span>
+					<input type="text" name="source" maxlength="60" placeholder="4chan, Twitter..." />
+				</label>
+				<label class="field">
+					<span class="field-label">Original date</span>
+					<input type="date" name="date" />
+				</label>
+			</div>
+
+			<button class="btn btn-primary" type="submit">Send it</button>
+			{/* empty until there is something to say, such as "Add a file or a link first." */}
+			<p class="form-note" data-note hidden></p>
+		</form>
+	</section>
+</Base>

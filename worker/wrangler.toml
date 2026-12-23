@@ -1,0 +1,18 @@
+# Settings for the upload relay. See src/index.js for what it does.
+name = "dinner-meme-submit"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# The private store that holds submissions until they are collected.
+# For going live, replace the id with the one `npx wrangler kv namespace create SUBMISSIONS` prints.
+# Local testing ignores the id and uses a pretend store on this machine.
+[[kv_namespaces]]
+binding = "SUBMISSIONS"
+id = "REPLACE_WHEN_GOING_LIVE"
+
+[vars]
+SITE_URL = "https://thedinner.meme"
+ALLOWED_ORIGINS = "https://thedinner.meme"
+
+# ADMIN_KEY (the passphrase for collecting submissions) is a secret, not stored in this file.
+# Live: `npx wrangler secret put ADMIN_KEY`.  Local testing: it is in .dev.vars.

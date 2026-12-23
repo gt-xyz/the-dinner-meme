@@ -1,0 +1,285 @@
+/* thedinner.meme: a binder of trading cards on a dark table.
+   Every card has the same outline. Its art is one picture; its text is one caption.
+   Each card's frame takes its colour from the site its caption came from, with a soft
+   cloudy texture over it. */
+
+:root {
+  --table: #0a0a0c;                                   /* the page: near black */
+  --under: #000;                                      /* the dark line between cards in a deck */
+  --frame: linear-gradient(160deg, #2b2c31, #121316); /* panels that are not cards: the submit form */
+  --edge: #5b5d63;                                    /* the thin light line just inside a border */
+  --paper: linear-gradient(#f4f4f2, #e2e2df);     /* panels that hold text: a neutral card-stock white */
+  --paper-shade: rgb(0 0 0 / 0.1);                      /* the soft shading just inside their edges */
+  --paper-flat: #f4f4f2;                              /* the same paper, where a gradient would be too much */
+  --ink: #141414;                                     /* text on paper */
+  --light: #e8e8e6;                                   /* text on the table or a frame */
+  --muted: #a8a8a6;                                   /* quieter text on dark */
+  --title: tahoma, verdana, "DejaVu Sans", sans-serif;
+  --post: arial, helvetica, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;         /* captions */
+  --gutter: clamp(14px, 4vw, 44px);
+  /* the card texture: slow patches of shade, drawn from noise (no image is downloaded). It only darkens. */
+  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' filterUnits='objectBoundingBox'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0125' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0 0 0 -0.36'/%3E%3C/filter%3E%3Crect width='480' height='480' filter='url(%23d)'/%3E%3C/svg%3E");
+  --site: #8c8778;                                    /* a site without a colour of its own: grey */
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--table);
+  color: var(--light); font: 16px/1.5 var(--post);
+}
+main { flex: 1; padding-bottom: 56px; }
+a { color: inherit; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- the bar of links, at the top of every page ----------
+   Equal columns plus side padding of half a column put each button's centre at an even
+   fraction of the width: 1/3 and 2/3 for two buttons. */
+.bar {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-items: center; align-items: center;
+  padding: 12px calc(100% / (2 * (var(--count) + 1)));
+  background: #000; border-bottom: 1px solid #000; box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* buttons: small paper plates, the same material as a card's caption */
+.bar-btn, .btn {
+  display: inline-block; padding: 6px 14px; background: var(--paper); color: var(--ink);
+  border: 1px solid #000; border-radius: 3px; box-shadow: 0 0 0 1px var(--edge), 0 2px 5px rgb(0 0 0 / 0.4);
+  font: 700 0.86rem/1.3 var(--title); letter-spacing: -0.02em; text-decoration: none; text-align: center; cursor: pointer;
+  transition: translate 0.12s, filter 0.12s;
+}
+.bar-btn:hover, .btn:hover { translate: 0 -2px; filter: brightness(1.06); }
+.bar-btn:focus-visible, .btn:focus-visible, .card a:focus-visible, .card button:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+
+/* ---------- search, order and the sites, in the middle of the top bar ----------
+   When they are showing, the bar has three columns, so the search bar sits at the centre, with
+   the row of sites under it. The buttons either side stay level with the search bar. */
+.bar:has(.filters) { padding-inline: var(--gutter); grid-auto-columns: auto; grid-template-columns: 1fr minmax(0, 340px) 1fr; align-items: start; }
+.filters { position: relative; width: 100%; min-width: 0; }
+.filters[data-off] { visibility: hidden; }   /* until the script is ready: unseen, but holding its place */
+
+/* The search field and the order button are one paper plate, like the buttons either side
+   of it. What is typed is set like a caption. */
+.searchbar {
+  display: flex; align-items: center; height: 32px; padding-left: 10px;
+  background: var(--paper); border: 1px solid #000; border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--edge), 0 2px 5px rgb(0 0 0 / 0.4);
+}
+.searchbar:focus-within { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px var(--light); }
+.searchbar svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+.searchbar input { flex: 1; min-width: 0; height: 100%; padding: 0 8px; border: 0; outline: 0; background: transparent; color: var(--ink); font: italic 0.95rem var(--serif); }
+.count { flex: none; padding-right: 12px; color: var(--ink); opacity: 0.65; font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* the order button: a clock and an arrow, which turns over when the order does */
+.searchbar button {
+  display: flex; flex: none; align-items: center; height: 100%; padding: 0 10px;
+  background: transparent; border: 0; border-left: 1px solid rgb(0 0 0 / 0.35); cursor: pointer;
+}
+.searchbar button svg { width: 22px; height: 18px; opacity: 1; }
+.searchbar button .arrow { transform-box: fill-box; transform-origin: center; transition: transform 0.15s; }
+.searchbar button.is-oldest .arrow { transform: scaleY(-1); }
+.searchbar button:hover { background: var(--paper-shade); }
+.searchbar button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+
+/* The sites: a row of small dark tiles, centred under the search bar and free to be wider than
+   it. Each carries its site's badge, as on a card's credit line, and takes that site's card frame
+   when switched on. */
+.sites {
+  position: relative; left: 50%; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+  width: max-content; max-width: calc(100vw - 2 * var(--gutter)); margin-top: 10px;
+}
+.chip {
+  display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px 4px 5px;
+  background: #0c0c0e; border: 1px solid #000; border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  color: var(--light); font: 700 0.82rem/1.3 var(--title); letter-spacing: -0.02em; cursor: pointer; user-select: none;
+}
+.chip .c-badge { font-size: 0.9rem; }
+.chip small { color: var(--muted); font-weight: 400; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.chip:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); }
+.chip.is-on {
+  --frame-color: color-mix(in srgb, var(--site) 44%, #0c0c0e);
+  background: var(--cloud), var(--frame-color); color: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frame-color) 60%, #fff);
+}
+.chip.is-on small { color: inherit; opacity: 0.75; }
+.chip:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+.no-matches { margin: 48px 0 0; text-align: center; font-weight: 700; }
+
+/* ---------- the cards ---------- */
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 34px 28px;
+  max-width: 1240px; margin: 0 auto; padding: 34px var(--gutter) 0;
+}
+/* a slot is a card's place in the grid */
+.slot { min-width: 0; }
+/* cards arrive one after another in order: each fades up 30ms after the one before */
+.cards.is-arriving .card { animation: arrive 0.22s ease-out backwards; animation-delay: calc(var(--i, 0) * 30ms); }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+
+/* A card is two things: the place it sits (.card), which never moves and shows the deck under it,
+   and its face (.c-face), which is what slides away when the card is flipped.
+
+   Everything on the face is measured in ems, and the face's own type size is a fixed share of the
+   card's width (a card 230px wide gets 16px type). So a card is one design that scales as a whole:
+   the same line breaks and the same proportions at any size, like a printed card. */
+.card {
+  position: relative; aspect-ratio: 5 / 7; min-width: 0; container-type: inline-size;
+  background: #050506; border-radius: 6px; transition: translate 0.15s, box-shadow 0.15s;
+  isolation: isolate;   /* so that a face can pass under another while the card is turned */
+}
+.cards .card { cursor: pointer; }   /* a click anywhere on a card opens it large, so the whole card shows the same hand */
+.card:hover { translate: 0 -4px; box-shadow: 0 10px 16px rgb(0 0 0 / 0.6); z-index: 1; }
+.c-face {
+  position: absolute; inset: 0; overflow: hidden;
+  contain: strict;      /* nothing inside a face can affect the page around it */
+  font-size: calc(100cqw / 14.375);
+  display: flex; flex-direction: column; gap: 0.375em; padding: 0.625em;
+  border: 1px solid #000; border-radius: 6px;
+}
+/* the frame: one flat colour (the site's, darkened) under the cloud texture, which starts at a
+   different spot on each card (--shift) so no two frames look alike. A hairline of the same
+   colour, lighter, runs just inside the border. */
+.c-face {
+  --frame-color: color-mix(in srgb, var(--site) 44%, #0c0c0e);
+  background: var(--cloud) var(--shift, 0 0), var(--frame-color);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frame-color) 78%, #fff);
+}
+
+/* a picture with several captions shows the edges of the cards under it: one edge per caption,
+   up to five. The script writes them into --deck; without it, two edges are shown. */
+.card.is-stack { box-shadow: var(--deck, 1px 1px 0 var(--under), 2px 2px 0 var(--edge), 3px 3px 0 var(--under), 4px 4px 0 var(--edge)); }
+/* for the length of a turn: the copy of the outgoing caption, and in the pop-up the outgoing deck,
+   which lies exactly over the new one. Each is drawn once and then only moved. */
+.c-ghost, .c-leaving { pointer-events: none; will-change: transform, opacity; }
+[data-zoom-card] { position: relative; }
+/* a card nobody sees, on which captions are measured ahead of time */
+.c-ruler { position: absolute; left: -9999px; top: 0; width: 230px; visibility: hidden; }
+.c-leaving { position: absolute; inset: 0; }
+.card.is-stack:hover { box-shadow: var(--deck, 1px 1px 0 var(--under), 2px 2px 0 var(--edge), 3px 3px 0 var(--under), 4px 4px 0 var(--edge)), 0 12px 16px rgb(0 0 0 / 0.6); }
+
+/* the last place in the binder: an empty slot with a plus, leading to the submit form */
+.card-add {
+  aspect-ratio: 5 / 7; display: grid; place-items: center; border: 2px dashed var(--edge); border-radius: 6px;
+  color: var(--edge); font: 300 4rem/1 var(--post); text-decoration: none; transition: color 0.15s, border-color 0.15s, translate 0.15s;
+}
+.card-add:hover, .card-add:focus-visible { color: var(--light); border-color: var(--light); translate: 0 -5px; outline: none; }
+
+/* each site's colour */
+.src-4chan { --site: #5a8f3c; }
+.src-twitter { --site: #1d9bf0; }
+.src-reddit { --site: #ff4500; }
+.src-instagram { --site: #c13584; }
+.src-threads { --site: #f1f1f1; }
+.src-threads .c-logo { fill: #000; }          /* Threads is black on white, so its badge shows on a dark card */
+.src-imgflip { --site: #d9232e; }
+
+/* art: a fixed window, 3 wide by 2 tall, the same on every card. The whole picture is shown in it,
+   never cropped; where its shape differs, the space is filled with a blurred, enlarged copy of
+   itself (.c-blur). */
+.c-art { position: relative; flex: none; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid #000; border-radius: 2px; background: #000; }
+.c-blur { position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), var(--tiny) center / cover no-repeat; }
+/* the picture's description is for screen readers; it is never drawn in the window while the picture loads */
+.c-art img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; color: transparent; font-size: 0; }
+
+/* caption: a fixed box, the same on every card, with the text centred in it like flavour text.
+   One paragraph per line of the post. The type is one size (--size is 1) unless the caption is
+   long, when it steps down until it fits, as small as it must. */
+.c-text {
+  flex: 1 1 0; min-height: 0; overflow: hidden; margin: 0; padding: 0.3em 0.65em;
+  display: flex; flex-direction: column; justify-content: safe center; text-align: center; text-wrap: pretty;
+  /* the paper takes a pale wash of the site's colour, as a printed card's text box takes its frame's */
+  background: linear-gradient(color-mix(in srgb, var(--site) 9%, #f6f6f4), color-mix(in srgb, var(--site) 20%, #e4e4e1));
+  border: 1px solid #000; border-radius: 3px; box-shadow: inset 0 0 0.75em color-mix(in srgb, var(--site) 25%, transparent);
+  font: italic calc(var(--size, 1) * 1em) / 1.25 var(--serif); color: var(--ink);
+}
+.c-text p { margin: 0; overflow-wrap: anywhere; }
+.c-text p + p { margin-top: 0.35em; }
+
+/* credit: the site's badge, who posted it, and the date at the far end */
+.c-credit { display: flex; align-items: center; gap: 0.5em; flex: none; font: 700 0.78em/1.4 var(--title); letter-spacing: -0.02em; }
+.c-badge { display: grid; place-items: center; flex: none; width: 1.45em; height: 1.45em; border-radius: 2px; background: var(--site); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.55); }
+.c-logo { width: 0.9em; height: 0.9em; fill: #fff; }
+.c-source { display: flex; align-items: center; gap: 0.5em; min-width: 0; color: inherit; text-decoration: none; }
+a.c-source[href]:hover .c-name { text-decoration: underline; }
+a.c-source[href]:hover .c-badge { filter: brightness(1.15); }
+.c-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-date { margin-left: auto; flex: none; font: 400 0.92em var(--post); letter-spacing: 0; color: var(--muted); }
+
+/* flip: which caption this is, with arrows when there are others */
+.c-flip { display: flex; justify-content: center; align-items: center; gap: 1em; flex: none; height: 1.5em; color: var(--muted); font: 700 0.72em/1 var(--post); }
+.c-flip button, .c-flip a { padding: 0 0.4em; background: none; border: 0; color: inherit; font: 700 1.75em/0.8 var(--post); text-decoration: none; cursor: pointer; }
+.c-flip button:hover, .c-flip a:hover { color: #fff; }
+
+/* ---------- the pop-up: one card, large, over the dimmed page ----------
+   Nothing of the dialog itself shows but the card and an arrow either side of it, which lead to
+   the previous and next picture. */
+.card.is-big { width: min(620px, 100vw - 150px, (100dvh - 48px) * 5 / 7); }
+.card.is-big:hover { translate: none; }
+.card.is-big:not(.is-stack) { box-shadow: 0 12px 30px rgb(0 0 0 / 0.6); }
+.is-big .c-text { overflow-y: auto; }
+.zoom-dialog { touch-action: pan-y; outline: none; max-width: none; max-height: none; padding: 0; overflow: visible; background: none; border: 0; color: inherit; }
+.zoom-dialog::backdrop { background: rgb(0 0 0 / 0.86); }
+.zoom { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: clamp(10px, 2vw, 28px); }
+.zoom-nav {
+  display: grid; place-items: center; width: 46px; height: 46px; padding-bottom: 4px;
+  background: var(--frame); color: var(--light); border: 1px solid #000; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--edge);
+  font: 700 1.7rem/1 var(--post); text-decoration: none; transition: translate 0.12s;
+}
+.zoom-nav:hover { translate: 0 -2px; color: #fff; }
+.zoom-nav:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+.zoom-nav.is-empty { visibility: hidden; }
+/* Before the script has run (or without it) a caption's own address shows the pop-up as an
+   ordinary part of the page: fixed in the middle, over a dimmed link back to the main page. */
+.zoom-dialog[open]:not(:modal) { position: fixed; inset: 0; z-index: 30; width: fit-content; height: fit-content; margin: auto; }
+.zoom-out { position: fixed; inset: 0; z-index: -1; background: rgb(0 0 0 / 0.86); }
+
+/* ---------- the submit form, and the "not found" notice: one panel in a card frame ---------- */
+.submit { max-width: 640px; margin: 0 auto; padding: clamp(24px, 5vw, 48px) var(--gutter) 0; }
+.submit-form, .notice {
+  padding: clamp(16px, 3vw, 24px); background: var(--frame); border: 1px solid #000; border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--edge), 0 10px 24px rgb(0 0 0 / 0.5);
+}
+.submit h1 { margin: 0 0 16px; font: 700 1.5rem/1.1 var(--title); letter-spacing: -0.03em; }
+.drop {
+  position: relative; display: grid; justify-items: center; gap: 4px; padding: 30px 16px; text-align: center;
+  background: var(--paper); color: var(--ink); border: 1px solid #000; border-radius: 3px; box-shadow: inset 0 0 12px var(--paper-shade);
+}
+.drop:hover, .drop:focus-within { filter: brightness(1.05); }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop-title { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.drop-hint { font-size: 0.85rem; opacity: 0.7; }
+.drop-preview { max-height: 180px; margin-top: 12px; border: 1px solid #000; }
+.or { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px; color: var(--muted); font: 700 0.8rem/1 var(--post); }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--edge); }
+.fields-note { margin: 24px 0 12px; font-weight: 700; font-size: 0.95rem; }
+.fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 16px; }
+.field { display: grid; gap: 5px; min-width: 0; }
+.field-label { font: 700 0.8rem/1.3 var(--post); color: var(--muted); }
+.field input {
+  width: 100%; min-width: 0; padding: 8px 10px; font: 0.95rem/1.3 var(--post); color: var(--ink); color-scheme: light;
+  background: var(--paper-flat); border: 1px solid #000; border-radius: 3px;
+}
+.field input::placeholder { color: var(--ink); opacity: 0.45; }
+.field input:focus { outline: 2px solid var(--light); outline-offset: 1px; }
+.submit-form .btn-primary { display: block; width: 100%; margin-top: 24px; padding: 12px; font-size: 0.95rem; }
+.form-note { margin: 14px 0 0; text-align: center; font-size: 0.88rem; color: var(--light); }
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  /* not enough room for one line: the two buttons share a line, and the search goes underneath them */
+  .bar { grid-auto-flow: row; gap: 10px 8px; padding: 12px var(--gutter); }
+  .bar:has(.filters) { grid-template-columns: 1fr 1fr; }
+  .filters { order: 3; grid-column: 1 / -1; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 16px 12px; padding-top: 18px; }
+  .fields { grid-template-columns: 1fr; }
+  /* in the pop-up there is no room for the arrows either side: a swipe goes to the next picture */
+  .zoom { grid-template-columns: auto; }
+  .zoom-nav { display: none; }
+  .card.is-big { width: min(92vw, (100dvh - 48px) * 5 / 7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .bar-btn, .btn, .zoom-nav { transition: none; }
+  .cards.is-arriving .card { animation: none; }
+}

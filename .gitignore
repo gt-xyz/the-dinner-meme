@@ -1,0 +1,21 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# working files: downloads and submissions waiting to be sorted
+inbox/
+
+# python
+__pycache__/
+
+# the Worker: local state and secrets
+.wrangler/
+.dev.vars
+.submissions.env
+
+# environment variables
+.env

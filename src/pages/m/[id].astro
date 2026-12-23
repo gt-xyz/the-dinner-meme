@@ -1,0 +1,47 @@
+---
+/**
+ * One caption's own address: the main page, with that caption's card open in the pop-up.
+ * What differs from the main page is the title and the preview picture, which are this caption's.
+ */
+import Gallery from '../../components/Gallery.astro';
+import Base from '../../layouts/Base.astro';
+import { getArchive } from '../../lib/archive';
+import { SITE_NAME } from '../../lib/site';
+
+export async function getStaticPaths() {
+	const { entries, cards } = await getArchive();
+	return entries.map((entry) => {
+		// the card this caption belongs to, and its place among that card's captions (newest first)
+		const at = cards.findIndex((card) => card.faces.some((face) => face.page === entry.page));
+		const { faces } = cards[at]!;
+		const i = faces.findIndex((face) => face.page === entry.page);
+		const other = (by: number) => faces[(i + by + faces.length) % faces.length]!.page; // going round at the ends
+		return {
+			params: { id: entry.id },
+			props: {
+				entry,
+				// the neighbouring pictures, each on its newest caption, going round at the ends
+				prev: cards[(at - 1 + cards.length) % cards.length]?.top,
+				next: cards[(at + 1) % cards.length]?.top,
+				count: `${i + 1} / ${faces.length}`,
+				turn: faces.length > 1 ? { prev: other(-1), next: other(1) } : undefined,
+			},
+		};
+	});
+}
+
+const focus = Astro.props;
+const { entry } = focus;
+---
+
+<Base title={entry.caption} page="home">
+	{/* these give the address its own preview picture when the link is pasted into a chat */}
+	<Fragment slot="head">
+		<meta property="og:title" content={entry.caption} />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:image" content={new URL(entry.picture.src, Astro.site).href} />
+		<meta name="twitter:card" content="summary_large_image" />
+	</Fragment>
+
+	<Gallery focus={focus} />
+</Base>

@@ -1,0 +1,280 @@
+# Every entry in the archive, oldest first. This file is the single source of truth: the build
+# checks it against the rules in src/content.config.ts and writes the site from it.
+# Each entry is one post, recreated: a picture, the words posted with it, and who, where and when.
+#
+#   [id]     the heading of each block. It is the entry's address on the site: thedinner.meme/m/<id>/
+#   image    the picture, a file in media/, without any screenshot around it.
+#            Leave it out when the post used the plain photo.
+#   text     the words posted with the picture: the card's caption.
+#   date     when it was first posted, as YYYY-MM-DD. Leave out if unknown.
+#   by       who posted it. Leave out for Anonymous.
+#   source   where it was posted: 4chan, Twitter, Reddit...
+#   url      a link to the original post or an archive of it
+#   caption  words that are part of the picture itself, or a description of it.
+#            Not shown; used for search, screen readers and link previews.
+#
+# Entries that share a picture become one card on the main page, with arrows to turn between their captions.
+
+[4chan-r9k-17701361]
+date = "2015-04-05"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/17701361/#17701361"
+text = "Hey anon, about time time you came out of your cave to join us for easter dinner."
+
+[4chan-r9k-20433713]
+date = "2015-07-13"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/20433713/#20433713"
+text = ">\"AHAHAHAHAHA!\"\n>\"Well, well, well. Look who decided to come out of his cave!\"\n>\"AHAHAHAHAHAHA!\"\n>\"So what do you do for a living, anon? Still working at Taco Be-\""
+
+[2015-08-22-dungeon]
+date = "2015-08-22"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/21650491/#21650491"
+text = "Look who decided to come out of their dungeon!"
+
+[4chan-r9k-21911900]
+date = "2015-08-31"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/21911900/#21911900"
+text = "Well look who came out of his cave!"
+
+[4chan-v-317957474]
+date = "2015-11-26"
+source = "4chan"
+url = "https://arch.b4k.dev/v/thread/317957474/#317957474"
+text = ">Look who put down his Nintendos long enough to join us. Just in time for the Thanksgiving prayer"
+
+[4chan-r9k-26705255]
+date = "2016-02-23"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/26705255/#26705255"
+text = ">well well well, look who decided to leave his cave\n>oh billy! Don't be mean to him, come on anon, come sit down right here next to grandma!\n>How's it goin' kiddo? You got a girlfriend yet?\n>oh stop, you know he doesn't have time for those sorts of things! Anon, how's college going? You know your cousin? well she just got accepted to Stanford on a full scholarship! We're so proud of her\n>hey, I think it's Anon's turn to say grace!\n>AHAHAHAHAHAHAHAHAHHAHA\n>come on everyone, bow your heads and let him say grace already"
+
+[4chan-his-1458851]
+date = "2016-07-25"
+source = "4chan"
+url = "https://desuarchive.org/his/thread/1458851/#1458851"
+text = ">look who came out of their room\n>yep, hes quite the reader!\n>tell us about the Napoleonic wars, anon!"
+
+[2016-09-07-trading]
+date = "2016-09-07"
+source = "4chan"
+text = ">Oh!, you finally crawled out of your room\n>How's your \"trading\" going anon?"
+
+[4chan-r9k-32929326]
+date = "2016-11-23"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/32929326/#32929326"
+text = "There he is...finally came out of his room.\nCome join us for thanksgiving anon.\nUncle Benny wants to hear all about your little online friends."
+
+[2016-12-26-message-board]
+date = "2016-12-26"
+source = "4chan"
+text = ">Well look who finally decided to come out of his cave. Anon, tell us about that online message board you've been hanging out on."
+
+[4chan-r9k-35097224]
+date = "2017-02-24"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/35097224/#35097224"
+text = ">\"Will your girlfriend be joining us for dinner Anon? Or does your computer have a virus?\"\n\n>laughter"
+
+[2017-12-28-family-picasso]
+date = "2017-12-28"
+source = "4chan"
+url = "https://www.fireden.net/ic/thread/3251973/#3251973"
+text = ">Hey! There's the family picaso, finally out of his room! What'd ya paint today Anon!?"
+
+[4chan-int-105527369]
+date = "2019-05-13"
+source = "4chan"
+url = "https://desuarchive.org/int/thread/105527369/#105527369"
+text = "Do Americans really do this?"
+
+[2019-12-24-hows-the-depression]
+date = "2019-12-24"
+by = "@aborteddreams"
+source = "Instagram"
+url = "https://www.instagram.com/p/B6dXQS_px0x/"
+text = "\"It's Mr. I wish was dead. lol. lmao. How's the depression?\""
+
+[4chan-r9k-57422727]
+date = "2020-03-31"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/57422727/#57422727"
+text = ">\"Well we know Anon's not going to get sick. He's been practicing social distancing all his life!\"\n\n>*laughter*"
+
+[reddit-agent-47]
+image = "reddit-agent-47.jpg"
+date = "2020-11-19"
+by = "u/CamTheChest"
+source = "Reddit"
+url = "https://www.reddit.com/r/HiTMAN/comments/jwzwlq/uh_oh_guys_looks_like_agent_47_finally_decided_to/"
+caption = "Looks like 'Agent 47' finally decided to join us!"
+text = "\"uh oh guys! looks like 'Agent 47' finally decided to join us! nice suit man, cut wider than the shoulders. we were just discussing IOI's new IP when you came along. wait what's that in your hand...?\""
+
+[2020-11-26-chocolate-for-dessert]
+date = "2020-11-26"
+by = "@jaboukie"
+source = "Twitter"
+url = "https://twitter.com/jaboukie/status/1332159273690931200"
+text = "\"hey look who brought chocolate for dessert! haha just joshing. have a seat we're so excited to meet you\""
+
+[2020-11-26-the-socialist]
+date = "2020-11-26"
+by = "@ReagansTweets"
+source = "Twitter"
+url = "https://twitter.com/ReagansTweets/status/1332024301898358785"
+text = "\"aha the socialist finally emerges from its bedroom haha we're kidding.. come take a seat, honey\""
+
+[2020-11-26-we-support]
+date = "2020-11-26"
+by = "@DoSomeMolly"
+source = "Twitter"
+url = "https://twitter.com/DoSomeMolly/status/1332157999666774020"
+text = "\"we support whatever you identify as...\""
+
+[2020-11-27-how-was-your-walk]
+image = "2020-11-27-how-was-your-walk.jpg"
+date = "2020-11-27"
+by = "@kewlshrek"
+source = "Twitter"
+url = "https://twitter.com/kewlshrek/status/1332478764937261057"
+caption = "\"How was your walk?\" \"Good\""
+text = "\"How was your walk?\" \"Good\""
+
+[2020-11-27-in-minecraft]
+date = "2020-11-27"
+by = "@dogbot5"
+source = "Twitter"
+url = "https://twitter.com/dogbot5/status/1332319964318064641"
+text = "\"Looks like our little fedpoaster is coming to dinner after all...in MINECRAFT!\"\n*Laughter erupts"
+
+[reddit-destiny-guy]
+date = "2020-11-27"
+by = "u/DeliriumRostelo"
+source = "Reddit"
+url = "https://www.reddit.com/r/Destiny/comments/k1tlh2/look_who_came_out_of_their_cave_whos_this_destiny/"
+text = "Look who came out of their cave, who's this Destiny guy we keep hearing about?"
+
+[2020-11-29-come-out-of-their-room]
+image = "2020-11-29-come-out-of-their-room.jpg"
+date = "2020-11-29"
+by = "@911wench"
+source = "Twitter"
+url = "https://twitter.com/911wench/status/1333212356654952456"
+caption = "Look who decided to come out of their room!"
+text = "\"Look who decided to come out of their room!\""
+
+[2021-01-07-capitol]
+image = "2021-01-07-capitol.jpg"
+date = "2021-01-07"
+by = "@limitlessjest"
+source = "Twitter"
+url = "https://twitter.com/limitlessjest/status/1347212516674322433"
+caption = "well look who decided to come out of their room!"
+text = "well look who decided to come out of their room!"
+
+[2021-04-22-pride-flag]
+date = "2021-04-22"
+by = "@joe_antonello"
+source = "Twitter"
+url = "https://twitter.com/joe_antonello/status/1385211546712821761"
+text = "Passing a pride flag w my family really be like"
+
+[reddit-wargamer]
+image = "staircase.jpg"
+date = "2021-11-22"
+by = "u/PhallicDesecrator"
+source = "Reddit"
+url = "https://www.reddit.com/r/Grimdank/comments/qzp5o1/its_this_time_of_the_year_again/"
+text = "\"There's our little wargamer! Why don't you come down and tell the family about your little plastic army\""
+
+[reddit-wizard]
+image = "staircase.jpg"
+date = "2021-11-22"
+by = "u/witcher252"
+source = "Reddit"
+url = "https://www.reddit.com/r/dndmemes/comments/qzxsfn/when_you_share_your_hobby_with_people_who_dont/"
+text = "\"There's our little wizard! Why don't you come down and tell the family about your adventure game\""
+
+[imgflip-classic-family-meal]
+image = "imgflip-classic-family-meal.jpg"
+date = "2023-10-02"
+by = "Aphex_Twin"
+source = "Imgflip"
+url = "https://imgflip.com/i/816e57"
+caption = "POV: a classic family meal / Grandpa telling his war stories for the 345th time (he forgets how it ends every time) / Mom telling embarrassing stories about my birth / Grandma saying I'm too skinny / Uncle Bob telling the same joke for 30 years / This guy in my family I've never seen in my entire life (apparently a distant cousin...)"
+
+[4chan-vg-469077614]
+date = "2024-03-12"
+source = "4chan"
+url = "https://arch.b4k.dev/vg/thread/469048442/#469077614"
+text = ">\"Oh, look whos come out of his cave. Hows the game coming along, anon.\"\n>\"Oh, didn't we tell you, anon's decided hes going to make a video game.\n>*laughter*\n>\"my niece was showing me one of them the other day, now what was it called...? Mineblocks I think. Is it a game like that anon?\"\n>\"Y'know, your great-uncle Les started a business back in the day, a proper one I mean. You never know, maybe you'll make it like he did!\"\n>*Raucous Laughter*"
+
+[imgflip-taking-sides]
+date = "2024-10-29"
+by = "who_am_i"
+source = "Imgflip"
+url = "https://imgflip.com/i/98a7zt"
+text = "[Argument at family dinner]\nWife: *Whispers to me* Don't start taking sides this time.\nMe: Why not? *sliding roast potatoes in pocket* They're too busy yelling to notice."
+
+[2024-11-28-game-developers-faces]
+image = "2024-11-28-game-developers-faces.jpg"
+date = "2024-11-28"
+source = "4chan"
+url = "https://arch.b4k.dev/v/thread/695829867/#695829867"
+caption = "The family with video game developers' faces pasted on"
+text = ">Oh hey, look who finally came home from work!\n>Pull up a chair, grab a plate and tell us about what games you've been playing!"
+
+[imgflip-front-and-middle]
+date = "2025-04-03"
+source = "Imgflip"
+url = "https://imgflip.com/i/9pnnmp"
+text = "Front and middle cannot eat\nThe back kids eating food:"
+
+[4chan-v-731997449]
+date = "2026-01-31"
+source = "4chan"
+url = "https://arch.b4k.dev/v/thread/731997449/#731997449"
+text = ">Oh look, my little game developer got out of his room!\n>How's that masterpiece coming along, anon?"
+
+[4chan-r9k-85426504]
+date = "2026-08-26"
+source = "4chan"
+url = "https://desuarchive.org/r9k/thread/85426504/#85426504"
+text = ">Well, look who came out of his cave!\n>Hahahahahaha!"
+
+[2026-09-03-little-cyborg]
+image = "2026-09-03-little-cyborg.jpg"
+date = "2026-09-03"
+by = "@sergeantkipling"
+source = "Instagram"
+url = "https://www.instagram.com/reel/Dc1MQKoB4fU/"
+caption = "There's our little cyborg! Why don't you come tell the family about your new upgrade. / Bad news, Dad. Grok is pregnant, and she's keeping it."
+text = "The Prodigal Son"
+
+[4chan-vm-2914173]
+date = "2026-09-05"
+source = "4chan"
+url = "https://arch.b4k.dev/vm/thread/2913320/#2914173"
+text = ">Well, Look who came out of his cave!\n>Come on sit down anon, tell us about your job as a trainer your mom told us about."
+
+[2026-11-23-vibe-coder]
+image = "staircase.jpg"
+date = "2026-11-23"
+by = "@JamesonZaballos"
+source = "Twitter"
+url = "https://x.com/JamesonZaballos/status/2124951903180079604"
+caption = "There's our little vibe coder. Why don't you come downstairs and tell everyone about your multi-agent workflows"
+text = "\"There's our little vibe coder. Why don't you come downstairs and tell everyone about your multi-agent workflows\""
+
+[2026-11-24-mr-investor]
+image = "2026-11-24-mr-investor.jpg"
+date = "2026-11-24"
+by = "@bitcoinmagazine"
+source = "Threads"
+url = "https://www.threads.com/@bitcoinmagazine/post/DgId-7eIBx0/thanksgiving-dinner/"
+caption = "\"There's our Mr. Investor! Why don't you come down and tell the family about your Bitcoin gains?\""
+text = "Thanksgiving dinner"
+

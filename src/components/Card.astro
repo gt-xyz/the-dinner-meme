@@ -1,0 +1,92 @@
+---
+/**
+ * One trading card: a picture and one of its captions. Every card has the same outline and the
+ * same proportions inside it, at any size: the whole card scales as one piece.
+ *
+ *   art       a fixed window, 3 wide by 2 tall. The whole picture is shown in it, scaled to fit;
+ *             space around a picture of another shape is filled with a blurred copy of it (a very
+ *             small copy, enlarged: the browser's own smoothing does the blurring, at no cost).
+ *   caption   the words posted with it, one paragraph per line of the post, in a fixed box
+ *   credit    the site (its logo on a badge in that site's colour) and who posted it, which
+ *             together link to the post on that site; and the date
+ *   flip      which caption this is, and arrows to turn to the others when the picture has several
+ *             (on the main page the arrows stay hidden until the script, which makes them work,
+ *             has loaded; on an entry's own page they are plain links to the other captions' pages)
+ *
+ * On the main page a card starts on its newest caption and lists all of them in the JSON at the
+ * end, which the script reads to flip, search and filter. `big` is the large card on an entry's
+ * own page: it shows the full picture and one caption.
+ */
+import type { Entry, Face } from '../lib/archive';
+
+interface Props {
+	/** The caption the card shows. */
+	entry: Entry;
+	/** Every caption of this card, for the main page. */
+	faces?: Face[];
+	/** What the flip line says, e.g. "3 / 27". */
+	count?: string;
+	id?: string;
+	/** Where the frame's texture starts. */
+	shift?: string;
+	big?: boolean;
+	/** On an entry's own page: the pages of the captions before and after this one, for the flip arrows. */
+	turn?: { prev: string; next: string };
+}
+
+const { entry: m, faces = [], count = `1 / ${Math.max(1, faces.length)}`, id, shift = '0 0', big = false, turn } = Astro.props;
+const many = faces.length > 1 || Boolean(turn);
+// "<" is written as an escape so that nothing in a caption can end the script element early
+const json = JSON.stringify(faces).replaceAll('<', '\\u003c');
+---
+
+<article
+	class:list={['card', `src-${m.skin}`, many && 'is-stack', big && 'is-big']}
+	id={id}
+	style={`--shift: ${shift}`}
+	data-full={m.picture.src}
+	data-file={m.image}
+>
+	{/* the face is the part that moves when the card is flipped; the card itself stays put, with the deck under it */}
+	<div class="c-face">
+		{/* on the main page the picture leads to this caption's own page; on a large card it leads nowhere */}
+		<a class="c-art" href={big ? undefined : m.page}>
+			{m.bars && <span class="c-blur" style={`--tiny: url('${m.small}')`} />}
+			<img
+				src={big ? m.picture.src : m.thumb}
+				alt={m.caption}
+				width={m.picture.width}
+				height={m.picture.height}
+				loading={big ? 'eager' : 'lazy'}
+				decoding="async"
+			/>
+		</a>
+		<div class="c-text" style={`--size: ${m.size}`}>{m.lines.map((line) => <p>{line}</p>)}</div>
+		<div class="c-credit">
+			{/* the badge and the name lead to the post itself, when its address is known */}
+			<a class="c-source" href={m.url || undefined} target="_blank" rel="noopener">
+				<span class="c-badge" title={m.source}><svg class="c-logo" aria-hidden="true"><use href={`#logo-${m.skin}`}></use></svg></span>
+				<b class="c-name">{m.by || 'Anonymous'}</b>
+			</a>
+			<span class="c-date">{m.dateUs || 'undated'}</span>
+		</div>
+		<div class="c-flip">
+			{
+				turn ? (
+					<a class="c-prev" href={turn.prev} aria-label="Previous caption">‹</a>
+				) : (
+					<button class="c-prev" type="button" aria-label="Previous caption" hidden>‹</button>
+				)
+			}
+			<span class="c-count">{count}</span>
+			{
+				turn ? (
+					<a class="c-next" href={turn.next} aria-label="Next caption">›</a>
+				) : (
+					<button class="c-next" type="button" aria-label="Next caption" hidden>›</button>
+				)
+			}
+		</div>
+	</div>
+	{faces.length > 0 && <script type="application/json" is:inline set:html={json} />}
+</article>

@@ -1,0 +1,52 @@
+---
+import { getImage } from 'astro:assets';
+import '../styles/global.css';
+import Bar from '../components/Bar.astro';
+import { getArchive } from '../lib/archive';
+import { ICONS } from '../lib/icons';
+import { DESCRIPTION, PLAIN_PHOTO, SITE_NAME } from '../lib/site';
+
+interface Props {
+	title?: string;
+	page: 'home' | 'submit' | 'other';
+}
+
+const { title, page } = Astro.props;
+
+// The tab's icon is the original photo, small: a square cut from its middle.
+const photo = (await getArchive()).entries.find((e) => e.image === PLAIN_PHOTO)?.picture;
+const icon = photo && (await getImage({ src: photo, width: 96, height: 96, fit: 'cover', format: 'png' }));
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title ? `${SITE_NAME} · ${title}` : SITE_NAME}</title>
+		<meta name="description" content={DESCRIPTION} />
+		{icon && <link rel="icon" type="image/png" href={icon.src} />}
+		<slot name="head" />
+	</head>
+	<body>
+		{/* The site logos, defined once here (taking up no space) and reused by every card that names that site. */}
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			{
+				Object.entries(ICONS).map(([name, drawing]) => (
+					<symbol id={`logo-${name}`} viewBox="0 0 24 24">
+						<path d={drawing} />
+					</symbol>
+				))
+			}
+		</svg>
+
+		<Bar page={page} />
+		<main>
+			<slot />
+		</main>
+
+		<script>
+			import '../scripts/site.ts';
+		</script>
+	</body>
+</html>

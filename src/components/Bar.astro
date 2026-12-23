@@ -1,0 +1,65 @@
+---
+/**
+ * The bar of buttons at the top of every page. It does not follow you as you scroll.
+ *
+ *   main page     the outside link(s), Submit, and between them the search with the row of sites under it
+ *   elsewhere     back and Submit
+ *   submit page   back only
+ *
+ * Without the search, the buttons are spread evenly: one is centred, two sit at 1/3 and 2/3 of
+ * the width.
+ */
+import { getArchive } from '../lib/archive';
+import { LINKS } from '../lib/site';
+
+interface Props {
+	page: 'home' | 'submit' | 'other';
+}
+
+const { page } = Astro.props;
+const home = page === 'home';
+const submit = page !== 'submit';
+const count = (home ? LINKS.length : 1) + (submit ? 1 : 0);
+const sources = home ? (await getArchive()).sources : [];
+const skin = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+
+<header class="bar" style={`--count: ${count}`}>
+	{!home && <a class="bar-btn" href="/">← All memes</a>}
+	{home && LINKS.map((link) => <a class="bar-btn" href={link.url}>{link.label}</a>)}
+	{
+		home && (
+			/* Search, order and the sites. Invisible until the script switches them on, since they do nothing
+			   without it; they keep their place meanwhile, so the buttons either side don't jump when they appear. */
+			<form class="filters" role="search" data-off>
+				{/* the search field and the order button read as one control */}
+				<div class="searchbar">
+					<svg viewBox="0 0 20 20" aria-hidden="true">
+						<circle cx="8.5" cy="8.5" r="5.5" />
+						<path d="m13 13 4.5 4.5" />
+					</svg>
+					<input type="search" name="q" aria-label="Search the archive" autocomplete="off" />
+					<span class="count" aria-live="polite" data-count hidden />
+					{/* flips the order: a clock, with an arrow down for newest first and up for oldest first */}
+					<button type="button" data-order>
+						<svg viewBox="0 0 24 20" aria-hidden="true">
+							<circle cx="8" cy="10" r="6" />
+							<path d="M8 6.5V10l2.3 1.6" />
+							<path class="arrow" d="M20 4v12m-3-3 3 3 3-3" />
+						</svg>
+					</button>
+				</div>
+				{/* each site is a switch; with none switched on, every site is shown */}
+				<div class="sites" role="group" aria-label="Site">
+					{sources.map((s) => (
+						<button class:list={['chip', `src-${skin(s.name)}`]} type="button" data-source={s.name} aria-pressed="false">
+							<span class="c-badge"><svg class="c-logo" aria-hidden="true"><use href={`#logo-${skin(s.name)}`}></use></svg></span>
+							{s.name} <small>{s.count}</small>
+						</button>
+					))}
+				</div>
+			</form>
+		)
+	}
+	{submit && <a class="bar-btn" href="/submit/">Submit a meme</a>}
+</header>

@@ -1,0 +1,63 @@
+---
+/**
+ * The cards: one per picture, newest first, and the pop-up that shows one of them large.
+ *
+ * This is the whole of the main page. Each caption's own page (/m/<name>/) is the same thing with
+ * `focus` given: the pop-up starts open on that caption. Built that way, a caption's address shows
+ * its own picture and words when the link is pasted into a chat, and works without the script:
+ * the arrows are plain links to the neighbouring pages, and a click outside the card leads back
+ * to the main page. With the script, the pop-up is filled from the cards and nothing reloads.
+ */
+import type { Entry } from '../lib/archive';
+import { getArchive } from '../lib/archive';
+import { SITE_NAME } from '../lib/site';
+import Card from './Card.astro';
+
+interface Props {
+	focus?: {
+		entry: Entry;
+		/** The neighbouring pictures, each on its newest caption. */
+		prev?: Entry;
+		next?: Entry;
+		/** Its place among the captions of its picture, e.g. "3 / 27". */
+		count: string;
+		/** The pages of the captions before and after it, when its picture has several. */
+		turn?: { prev: string; next: string };
+	};
+}
+
+const { focus } = Astro.props;
+const { cards } = await getArchive();
+---
+
+<h1 class="sr-only">{SITE_NAME}</h1>
+<p class="no-matches" hidden>Nothing matches.</p>
+{/* read out by screen readers when a card is flipped */}
+<p class="sr-only" aria-live="polite" data-announce></p>
+
+{/* Each card sits in a slot: its place in the grid, which stays put while the card lifts or is dealt elsewhere. */}
+<div class="cards">
+	{
+		cards.map((card) => (
+			<div class="slot">
+				<Card entry={card.top} faces={card.faces} id={card.anchor} shift={card.shift} />
+			</div>
+		))
+	}
+	{/* always the last place: an empty slot that leads to the submit form */}
+	<div class="slot">
+		<a class="card-add" href="/submit/" aria-label="Submit a meme"><span aria-hidden="true">+</span></a>
+	</div>
+</div>
+
+{/* The pop-up: one card, large, with an arrow either side to the previous and next picture.
+    A click outside the card, or Esc, closes it. */}
+<dialog id="zoom" class="zoom-dialog" aria-label="Card" tabindex="-1" open={Boolean(focus)} data-card={focus?.entry.id}>
+	{/* without the script: the dimmed page behind the card is one link back to the main page */}
+	{focus && <a class="zoom-out" href="/" aria-label="Back to all memes" />}
+	<div class="zoom">
+		<a class:list={['zoom-nav zoom-prev', !focus?.prev && 'is-empty']} href={focus?.prev?.page} aria-label="Previous picture">‹</a>
+		<div data-zoom-card>{focus && <Card entry={focus.entry} count={focus.count} turn={focus.turn} big />}</div>
+		<a class:list={['zoom-nav zoom-next', !focus?.next && 'is-empty']} href={focus?.next?.page} aria-label="Next picture">›</a>
+	</div>
+</dialog>
